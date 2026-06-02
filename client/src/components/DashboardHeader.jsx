@@ -1,55 +1,50 @@
 export default function DashboardHeader({ title, subtitle, connected, stats = [] }) {
   return (
-    <header className="mb-6 lg:mb-8">
-      <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-5">
-        <div>
-          <div className="flex items-center gap-3 flex-wrap">
-            <h1 className="text-3xl lg:text-4xl font-extrabold text-white tracking-tight">{title}</h1>
-            <span className="text-[10px] font-bold tracking-wider px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-400 border border-amber-500/30">
-              ADMIN
-            </span>
-          </div>
-          {subtitle && (
-            <p className="text-slate-400 mt-2 text-sm lg:text-base max-w-3xl">{subtitle}</p>
-          )}
-        </div>
-
-        <div
-          className={`inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border self-start lg:self-auto shrink-0 ${
-            connected
-              ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
-              : 'bg-red-500/10 border-red-500/30 text-red-400'
-          }`}
-        >
-          <span
-            className={`w-2.5 h-2.5 rounded-full ${connected ? 'bg-emerald-400 animate-pulse shadow-[0_0_12px_rgba(52,211,153,0.8)]' : 'bg-red-400'}`}
-          />
-          <span className="font-semibold text-sm">{connected ? 'System Live' : 'Disconnected'}</span>
-        </div>
-      </div>
-
-      {stats.length > 0 && (
-        <div
-          className={`grid gap-3 lg:gap-4 ${
-            stats.length <= 2
-              ? 'grid-cols-2'
-              : stats.length === 3
-                ? 'grid-cols-2 lg:grid-cols-3'
-                : 'grid-cols-2 lg:grid-cols-4'
-          }`}
-        >
-          {stats.map((s) => (
-            <div
-              key={s.label}
-              className={`rounded-2xl border bg-gradient-to-br p-4 lg:p-5 transition-transform hover:scale-[1.02] ${s.bg}`}
-            >
-              <p className="text-xs font-medium text-slate-400 uppercase tracking-wide">{s.label}</p>
-              <p className={`text-3xl lg:text-4xl font-extrabold mt-1 ${s.accent}`}>{s.value}</p>
-              {s.sub && <p className="text-xs text-slate-500 mt-1">{s.sub}</p>}
+    <header className="mb-8">
+      <div className="rounded-[2rem] border border-cozy-gold/15 bg-black/20 p-6 shadow-[0_24px_80px_rgba(7,31,19,0.32)] backdrop-blur-md">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5">
+          <div className="min-w-0 space-y-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <h1 className="font-display font-bold text-3xl lg:text-4xl tracking-tight text-cozy-cream">{title}</h1>
+              <span className="text-[10px] font-bold tracking-[0.2em] px-3 py-1 rounded-full bg-cozy-gold/15 text-cozy-gold border border-cozy-gold/30 uppercase shadow-sm">
+                Admin
+              </span>
             </div>
-          ))}
+            {subtitle && (
+              <p className="text-cozy-cream/80 max-w-3xl leading-relaxed text-sm lg:text-base">
+                {subtitle}
+              </p>
+            )}
+          </div>
+
+          <div
+            className={`inline-flex items-center gap-3 px-4 py-3 rounded-full border font-semibold text-sm shadow-sm transition-all duration-200 ${
+              connected
+                ? 'bg-cozy-sage/20 border-cozy-sage/50 text-cozy-sage-light shadow-[0_0_24px_rgba(154,211,172,0.2)]'
+                : 'bg-cozy-terracotta/15 border-cozy-terracotta/40 text-cozy-terracotta'
+            }`}
+          >
+            <span
+              className={`w-3 h-3 rounded-full ${
+                connected ? 'bg-cozy-sage-light animate-pulse' : 'bg-cozy-terracotta'
+              }`}
+            />
+            {connected ? 'System Live' : 'Disconnected'}
+          </div>
         </div>
-      )}
+
+        {stats.length > 0 && (
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {stats.map((s) => (
+              <div key={s.label} className={`stat-card ${s.variant || ''}`}>
+                <p className="stat-card-label">{s.label}</p>
+                <p className={`stat-card-value ${s.accent}`}>{s.value}</p>
+                {s.sub && <p className="stat-card-sub">{s.sub}</p>}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
     </header>
   );
 }

@@ -3,6 +3,7 @@ import api from '../api/client';
 import DashboardHeader from '../components/DashboardHeader';
 import { useAdminPin } from '../context/AdminPinContext';
 import { SESSION } from '../config/session';
+import { statPresets } from '../config/theme';
 
 export default function AdminPage({
   connected,
@@ -52,48 +53,29 @@ export default function AdminPage({
         subtitle="Register players, manage session security, review match history, and control operations."
         connected={connected}
         stats={[
-          {
-            label: 'Registered',
-            value: players.length,
-            sub: 'total players',
-            accent: 'text-sky-400',
-            bg: 'from-sky-500/15 to-sky-600/5 border-sky-500/25',
-          },
-          {
-            label: 'In queue',
-            value: queueTotal,
-            sub: 'winner + loser',
-            accent: 'text-purple-400',
-            bg: 'from-purple-500/15 to-purple-600/5 border-purple-500/25',
-          },
-          {
-            label: 'Live courts',
-            value: liveCourts,
-            sub: `${emptyCourts} empty`,
-            accent: 'text-emerald-400',
-            bg: 'from-emerald-500/15 to-emerald-600/5 border-emerald-500/25',
-          },
+          { label: 'Registered', value: players.length, sub: 'total players', ...statPresets.registered },
+          { label: 'In queue', value: queueTotal, sub: 'winner + loser', ...statPresets.queue },
+          { label: 'Live courts', value: liveCourts, sub: `${emptyCourts} empty`, ...statPresets.live },
           {
             label: 'Need result',
             value: courts.filter((c) => c.status === 'WAITING_RESULT').length,
             sub: 'awaiting score',
-            accent: 'text-amber-400',
-            bg: 'from-amber-500/15 to-amber-600/5 border-amber-500/25',
+            ...statPresets.matches,
           },
         ]}
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-5 lg:gap-6">
         <div className="dashboard-panel p-5 lg:p-6 xl:col-span-1">
-          <h2 className="text-lg font-bold text-white mb-1">Register player</h2>
-          <p className="text-slate-500 text-sm mb-5">New players are added to the Winner queue</p>
+          <h2 className="heading-panel text-lg mb-1">Register player</h2>
+          <p className="text-cozy-ink-soft text-sm mb-5">New players are added to the Winner queue</p>
           <form onSubmit={handleAddPlayer} className="space-y-4">
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Player name"
-              className="w-full px-4 py-3.5 rounded-xl bg-[#0a0f1a] border border-slate-700 text-white text-base placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/40"
+              className="input-field py-3.5"
             />
             <button type="submit" disabled={loading} className="court-btn court-btn-primary w-full">
               Add to Winner Queue
@@ -102,8 +84,8 @@ export default function AdminPage({
         </div>
 
         <div className="dashboard-panel p-5 lg:p-6 xl:col-span-1">
-          <h2 className="text-lg font-bold text-white mb-1">Match control</h2>
-          <p className="text-slate-500 text-sm mb-5">
+          <h2 className="heading-panel text-lg mb-1">Match control</h2>
+          <p className="text-cozy-ink-soft text-sm mb-5">
             Assign players on Court Control. Courts stay empty until you assign manually.
           </p>
           <div className="space-y-3">
@@ -113,12 +95,12 @@ export default function AdminPage({
             <button
               type="button"
               onClick={onOpenResult}
-              className="w-full py-3.5 rounded-xl font-semibold bg-orange-500 text-slate-900 hover:bg-orange-400 transition-colors"
+              className="w-full py-3.5 rounded-xl font-semibold bg-cozy-gold text-cozy-forest hover:bg-cozy-gold-light transition-colors"
             >
               Enter match result
             </button>
             {waitingCourt && (
-              <p className="text-sm text-amber-400 text-center">
+              <p className="text-sm text-cozy-gold text-center font-medium">
                 Court {waitingCourt.id} is waiting for a score
               </p>
             )}
@@ -126,8 +108,8 @@ export default function AdminPage({
         </div>
 
         <div className="dashboard-panel p-5 lg:p-6 xl:col-span-1">
-          <h2 className="text-lg font-bold text-white mb-1">Security</h2>
-          <p className="text-slate-500 text-sm mb-5">PIN required for all admin API actions</p>
+          <h2 className="heading-panel text-lg mb-1">Security</h2>
+          <p className="text-cozy-ink-soft text-sm mb-5">PIN required for all admin API actions</p>
           <button
             type="button"
             onClick={() => {
@@ -138,18 +120,20 @@ export default function AdminPage({
           >
             {pin ? 'Change Admin PIN' : 'Set Admin PIN'}
           </button>
-          <p className="text-xs text-slate-600 mt-4 text-center">{SESSION.title}</p>
+          <p className="text-xs text-cozy-ink-soft mt-4 text-center font-medium">
+            {SESSION.brandName} · {SESSION.brandTagline}
+          </p>
         </div>
 
         <div className="dashboard-panel p-5 lg:p-6 lg:col-span-2 xl:col-span-3">
-          <h2 className="text-lg font-bold text-white mb-4">Recent match history</h2>
+          <h2 className="heading-panel text-lg mb-4">Recent match history</h2>
           {history.length === 0 ? (
-            <p className="text-slate-500 italic text-center py-12">No completed matches yet</p>
+            <p className="text-cozy-ink-soft italic text-center py-12">No completed matches yet</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-slate-500 border-b border-slate-800 text-left">
+                  <tr className="text-cozy-ink-soft border-b border-cozy-cream-dark text-left">
                     <th className="pb-3 pr-4 font-semibold">Court</th>
                     <th className="pb-3 pr-4 font-semibold">Score</th>
                     <th className="pb-3 pr-4 font-semibold">Winner</th>
@@ -158,13 +142,13 @@ export default function AdminPage({
                 </thead>
                 <tbody>
                   {history.map((m) => (
-                    <tr key={m.id} className="border-b border-slate-800/50 hover:bg-white/5">
-                      <td className="py-3 pr-4 text-sky-400 font-medium">Court {m.courtId}</td>
-                      <td className="py-3 pr-4 text-white font-bold">
+                    <tr key={m.id} className="border-b border-cozy-cream-dark/80 hover:bg-cozy-cream-dark/40">
+                      <td className="py-3 pr-4 text-cozy-terracotta font-medium">Court {m.courtId}</td>
+                      <td className="py-3 pr-4 text-cozy-ink font-bold">
                         {m.scoreA} – {m.scoreB}
                       </td>
-                      <td className="py-3 pr-4 text-emerald-400">Team {m.winnerTeam}</td>
-                      <td className="py-3 text-slate-400 text-xs">
+                      <td className="py-3 pr-4 text-cozy-moss-light font-medium">Team {m.winnerTeam}</td>
+                      <td className="py-3 text-cozy-ink-muted text-xs">
                         {m.teamA.player1.name} & {m.teamA.player2.name} vs {m.teamB.player1.name} &{' '}
                         {m.teamB.player2.name}
                       </td>

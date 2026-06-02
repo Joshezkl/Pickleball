@@ -31,20 +31,20 @@ export default function CourtCard({
     return (
       <article className="court-card court-card-empty group min-h-[280px] flex flex-col">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-xl font-bold text-white">Court {court.id}</h3>
-          <span className="px-3 py-1 rounded-full text-xs font-bold border border-dashed border-slate-500 text-slate-400 bg-slate-800/50">
+          <h3 className="heading-panel text-xl">Court {court.id}</h3>
+          <span className="px-3 py-1 rounded-full text-xs font-bold border border-dashed border-cozy-ink-soft/50 text-cozy-ink-muted bg-cozy-cream-dark/60">
             EMPTY
           </span>
         </div>
 
-        <div className="flex-1 flex flex-col items-center justify-center text-center px-4 py-6 rounded-xl border border-dashed border-slate-700/80 bg-slate-900/40">
-          <div className="w-16 h-16 rounded-2xl bg-slate-800/80 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
-            <svg className="w-8 h-8 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <div className="flex-1 flex flex-col items-center justify-center text-center px-4 py-6 rounded-xl border border-dashed border-cozy-cream-dark bg-cozy-cream-dark/30">
+          <div className="w-16 h-16 rounded-2xl bg-cozy-moss/10 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+            <svg className="w-8 h-8 text-cozy-moss/60" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4v16m8-8H4" />
             </svg>
           </div>
-          <p className="text-slate-400 text-sm mb-1">No match in progress</p>
-          <p className="text-slate-500 text-xs mb-6">
+          <p className="text-cozy-ink-muted text-sm mb-1">No match in progress</p>
+          <p className="text-cozy-ink-soft text-xs mb-6">
             {queueAvailable >= 4
               ? `${queueAvailable} players available in queues`
               : `Need ${4 - queueAvailable} more players in queues (${queueAvailable} ready)`}
@@ -53,7 +53,7 @@ export default function CourtCard({
             type="button"
             onClick={() => onAssign(court.id)}
             disabled={queueAvailable < 4}
-            className="w-full max-w-xs py-4 px-6 rounded-xl font-bold text-base bg-emerald-500 text-slate-900 hover:bg-emerald-400 hover:shadow-lg hover:shadow-emerald-500/25 transition-all disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:shadow-none"
+            className="w-full max-w-xs py-4 px-6 rounded-xl font-bold text-base bg-cozy-moss text-cozy-cream hover:bg-cozy-moss-light shadow-md transition-all disabled:opacity-40 disabled:cursor-not-allowed"
           >
             Assign 4 Players
           </button>
@@ -69,15 +69,15 @@ export default function CourtCard({
       }`}
     >
       <div className="flex items-center justify-between mb-5">
-        <h3 className="text-xl font-bold text-white">Court {court.id}</h3>
+        <h3 className="heading-panel text-xl">Court {court.id}</h3>
         {isLive && (
           <span className="badge-live px-3 py-1.5 text-xs font-bold">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-cozy-sage animate-pulse" />
             LIVE
           </span>
         )}
         {isWaiting && (
-          <span className="px-3 py-1.5 rounded-full text-xs font-bold border border-amber-500/50 text-amber-400 bg-amber-500/15">
+          <span className="px-3 py-1.5 rounded-full text-xs font-bold border border-cozy-gold/50 text-cozy-gold bg-cozy-gold/15">
             ENTER RESULT
           </span>
         )}
@@ -103,9 +103,9 @@ export default function CourtCard({
       </div>
 
       {(match.scoreA != null || match.scoreB != null) && (
-        <div className="my-4 py-3 rounded-xl bg-black/30 border border-white/5 text-center">
-          <span className="text-3xl font-extrabold text-white tracking-widest">
-            {match.scoreA ?? '–'} <span className="text-slate-600">:</span> {match.scoreB ?? '–'}
+        <div className="my-4 py-3 rounded-xl bg-cozy-cream-dark/50 border border-cozy-cream-dark text-center">
+          <span className="text-3xl font-display font-bold text-cozy-ink tracking-widest">
+            {match.scoreA ?? '–'} <span className="text-cozy-ink-soft">:</span> {match.scoreB ?? '–'}
           </span>
         </div>
       )}
@@ -129,9 +129,9 @@ export default function CourtCard({
 function TeamBlock({ label, players, variant, canRemove, onRemove, ensurePin }) {
   const colors =
     variant === 'a'
-      ? 'border-sky-500/30 bg-sky-500/5'
-      : 'border-purple-500/30 bg-purple-500/5';
-  const labelColor = variant === 'a' ? 'text-sky-400' : 'text-purple-400';
+      ? 'border-cozy-sage/40 bg-cozy-sage/10'
+      : 'border-cozy-terracotta/30 bg-cozy-terracotta/8';
+  const labelColor = variant === 'a' ? 'text-cozy-moss' : 'text-cozy-terracotta';
 
   const handleRemove = async (p) => {
     try {
@@ -148,16 +148,16 @@ function TeamBlock({ label, players, variant, canRemove, onRemove, ensurePin }) 
       <ul className="space-y-3">
         {players.map((p) => (
           <li key={p.id} className="flex items-center gap-2">
-            <span className="w-10 h-10 rounded-full bg-slate-800 border border-white/10 flex items-center justify-center text-sm font-bold text-white shrink-0">
+            <span className="w-10 h-10 rounded-full bg-cozy-moss/15 border border-cozy-moss/25 flex items-center justify-center text-sm font-bold text-cozy-moss shrink-0">
               {getInitials(p.name)}
             </span>
-            <span className="text-base font-medium text-white truncate flex-1 min-w-0">{p.name}</span>
+            <span className="text-base font-medium text-cozy-ink truncate flex-1 min-w-0">{p.name}</span>
             {canRemove && (
               <button
                 type="button"
                 onClick={() => handleRemove(p)}
                 title="Remove from match only (player stays registered)"
-                className="shrink-0 w-8 h-8 rounded-lg border border-red-500/40 text-red-400 hover:bg-red-500/20 text-sm font-bold transition-colors"
+                className="shrink-0 w-8 h-8 rounded-lg border border-cozy-terracotta/40 text-cozy-terracotta hover:bg-cozy-terracotta/10 text-sm font-bold transition-colors"
               >
                 ×
               </button>

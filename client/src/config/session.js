@@ -1,8 +1,11 @@
 export const SESSION = {
-  title: 'Open Play Control',
-  subtitle: 'Admin Operations',
-  schedule: '5:00 PM – 11:00 PM',
-  location: '5-Court Facility',
+  brandName: 'Cozy Place',
+  brandTagline: 'Pickleball Center',
+  title: 'All Levels Open Play',
+  subtitle: 'Open Play Control',
+  schedule: '4:00 PM – 11:00 PM',
+  location: 'Cozy Place Pickleball Center',
+  address: 'Your venue address',
   maxPlayers: 65,
   courtCount: 5,
 };

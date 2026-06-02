@@ -58,23 +58,23 @@ export default function AssignCourtModal({ courtId, queues, onClose, onSuccess }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/80 p-4">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-cozy-forest-dark/85 backdrop-blur-sm p-4">
       <div className="app-card w-full max-w-lg max-h-[85vh] flex flex-col rounded-2xl">
-        <div className="p-5 border-b border-slate-800 flex justify-between items-start">
+        <div className="p-5 border-b border-cozy-cream-dark flex justify-between items-start">
           <div>
-            <h2 className="text-xl font-bold text-white">Assign Court {courtId}</h2>
-            <p className="text-slate-500 text-sm mt-1">
+            <h2 className="heading-display text-xl">Assign Court {courtId}</h2>
+            <p className="text-cozy-ink-soft text-sm mt-1">
               Select 4 players ({selected.length}/4) — teams shuffled automatically
             </p>
           </div>
-          <button type="button" onClick={onClose} className="text-slate-400 hover:text-white">
+          <button type="button" onClick={onClose} className="text-cozy-ink-soft hover:text-cozy-ink">
             ✕
           </button>
         </div>
 
         <ul className="flex-1 overflow-y-auto p-4 space-y-2 scrollbar-thin min-h-[120px]">
           {pool.length === 0 ? (
-            <li className="text-slate-500 text-center py-8 italic">No players in queues</li>
+            <li className="text-cozy-ink-soft text-center py-8 italic">No players in queues</li>
           ) : (
             pool.map((p) => {
               const playerId = p.resolvedPlayerId;
@@ -86,23 +86,23 @@ export default function AssignCourtModal({ courtId, queues, onClose, onSuccess }
                     onClick={() => toggle(playerId)}
                     className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl border text-left transition-all ${
                       isSelected
-                        ? 'border-sky-500 bg-sky-500/20 text-white'
-                        : 'border-slate-700 bg-[#0d1424] text-slate-300 hover:border-slate-500'
+                        ? 'border-cozy-terracotta bg-cozy-terracotta/10 text-cozy-ink'
+                        : 'border-cozy-cream-dark bg-cozy-cream-dark/50 text-cozy-ink-muted hover:border-cozy-sage/50'
                     }`}
                   >
                     <span
                       className={`w-5 h-5 rounded border flex items-center justify-center text-xs shrink-0 ${
-                        isSelected ? 'border-sky-400 bg-sky-500 text-white' : 'border-slate-600'
+                        isSelected ? 'border-cozy-terracotta bg-cozy-terracotta text-cozy-cream' : 'border-cozy-ink-soft'
                       }`}
                     >
                       {isSelected ? '✓' : ''}
                     </span>
                     <span className="flex-1 font-medium">{p.name}</span>
                     <span
-                      className={`text-xs px-2 py-0.5 rounded shrink-0 ${
+                      className={`text-xs px-2 py-0.5 rounded shrink-0 font-medium ${
                         p.queueLabel === 'Winner'
-                          ? 'bg-emerald-500/20 text-emerald-400'
-                          : 'bg-red-500/20 text-red-400'
+                          ? 'bg-cozy-sage/25 text-cozy-moss'
+                          : 'bg-cozy-terracotta/15 text-cozy-terracotta'
                       }`}
                     >
                       {p.queueLabel}
@@ -114,7 +114,7 @@ export default function AssignCourtModal({ courtId, queues, onClose, onSuccess }
           )}
         </ul>
 
-        <div className="p-4 border-t border-slate-800 flex gap-2">
+        <div className="p-4 border-t border-cozy-cream-dark flex gap-2">
           <button type="button" onClick={onClose} className="btn-ghost flex-1">
             Cancel
           </button>
